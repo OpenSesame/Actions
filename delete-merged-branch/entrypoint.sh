@@ -38,7 +38,7 @@ main(){
 		curl -XGET -fsSL \
 			-H "${AUTH_HEADER}" \
  			-H "${API_HEADER}" \
-			"${URI}/repos/${owner}/${repo}" | jq .default_branch
+			"${URI}/repos/${owner}/${repo}" | jq --raw-output .default_branch
 		)
 	
 	echo "Debug -> Received ref, owner and repo"

@@ -27,7 +27,6 @@
 - If we're on master:
   - Open PRs with changes from head branch master onto base branches matching:
     - 'release/\d{4}$'
-    - 'hotfix/.*'
 - If we're on a branch matching 'release/\d{4}$':
   - Open PRs from each release branch to develop
 - If we're on develop:
