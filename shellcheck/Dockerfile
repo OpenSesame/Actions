@@ -1,5 +1,5 @@
 # recommended in official repo https://github.com/koalaman/shellcheck
-FROM koalaman/shellcheck-alpine
+FROM koalaman/shellcheck-alpine:v0.11.0
 
 RUN apk add bash
 

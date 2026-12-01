@@ -136,13 +136,6 @@ if [ "${GITHUB_REF}" == "refs/heads/master" ]; then
             failures+=("${branch}")
         fi
     done
-
-    # create PRs from master => hotfix branches
-    for branch in $(git branch -r | grep -o 'hotfix/.*'); do
-        if ! open_and_merge_pull_request "${branch}"; then
-            failures+=("${branch}")
-        fi
-    done
 fi
 
 # if we're on main
@@ -154,29 +147,8 @@ if [ "${GITHUB_REF}" == "refs/heads/main" ]; then
         fi
     fi
 
-    # create PR from main => next
-    if [[ -n "$(git ls-remote origin "next")" ]]; then
-        if ! open_and_merge_pull_request next; then
-            failures+=("next")
-        fi
-    fi
-
     # create PRs from main => release branches
     for branch in $(git branch -r | grep -E -o 'release/[0-9]{4}$'); do
-        if ! open_and_merge_pull_request "${branch}"; then
-            failures+=("${branch}")
-        fi
-    done
-
-    # create PRs from main => hotfix branches
-    for branch in $(git branch -r | grep -o 'hotfix/.*'); do
-        if ! open_and_merge_pull_request "${branch}"; then
-            failures+=("${branch}")
-        fi
-    done
-
-    # create PRs from main => patch branches
-    for branch in $(git branch -r | grep -o 'patch/.*'); do
         if ! open_and_merge_pull_request "${branch}"; then
             failures+=("${branch}")
         fi
