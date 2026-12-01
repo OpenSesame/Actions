@@ -6,7 +6,7 @@ ERRORS=()
 
 # find all executables and run `shellcheck`
 for f in $(find . -type f -not -iwholename '*.git*' | sort -u); do
-	if file "$f" | grep --quiet shell; then
+	if grep --quiet shell <<< "$(file "$f")"; then
 		{
 			shellcheck "$f" && echo "[OK]: sucessfully linted $f"
 		} || {
